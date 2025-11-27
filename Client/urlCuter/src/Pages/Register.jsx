@@ -7,40 +7,50 @@ const Register = () => {
 
   return (
     <>
-    <div className="flex items-center justify-center h-screen bg-gradient-to-br from-neutral-800 to-neutral-700">
-      <div className="flex flex-col items-center justify-center w-full h-auto p-6 bg-black lg:w-1/3 md:w-3/5 rounded-xl">
-        {/* Buttons for Signup and Login */}
-        <div className="flex justify-between mb-6 space-x-4">
-          <button
-            className={`${
-              !toggle ? 'text-black bg-white' : 'text-white bg-gray-800'
-            } rounded-full uppercase font-semibold px-4 py-2 transition duration-300 ease-in-out`}
-            onClick={() => setToggle(false)}
-            aria-pressed={!toggle}
-          >
-            Signup
-          </button>
-          <button
-            className={`${
-              toggle ? 'text-black bg-white' : 'text-white bg-gray-800'
-            } rounded-full uppercase font-semibold px-4 py-2 transition duration-300 ease-in-out`}
-            onClick={() => setToggle(true)}
-            aria-pressed={toggle}
-          >
-            Login
-          </button>
-        </div>
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+        
+        <div className="w-full max-w-lg p-8 bg-white/10 backdrop-blur-md border border-white/10 rounded-3xl shadow-2xl">
+          <h1 className="mb-8 text-4xl font-extrabold text-center text-white tracking-wide">
+            {toggle ? "Welcome Back" : "Create Account"}
+          </h1>
 
-        {/* Conditional Content */}
-        <div className="w-full text-white">
-          {toggle ? (
-            <Login setToggle = {setToggle} />
-          ) : (
-            <SingUp setToggle = {setToggle} />
-          )}
+          {/* Toggle Buttons */}
+          <div className="flex items-center justify-center w-full p-1 mb-8 bg-white/10 rounded-full">
+            <button
+              className={`w-1/2 py-2 rounded-full text-sm font-semibold uppercase transition-all duration-300 ${
+                !toggle
+                  ? "bg-white text-black shadow-md"
+                  : "text-gray-300 hover:text-white"
+              }`}
+              onClick={() => setToggle(false)}
+              aria-pressed={!toggle}
+            >
+              Signup
+            </button>
+
+            <button
+              className={`w-1/2 py-2 rounded-full text-sm font-semibold uppercase transition-all duration-300 ${
+                toggle
+                  ? "bg-white text-black shadow-md"
+                  : "text-gray-300 hover:text-white"
+              }`}
+              onClick={() => setToggle(true)}
+              aria-pressed={toggle}
+            >
+              Login
+            </button>
+          </div>
+
+          {/* Form Content */}
+          <div className="w-full text-white">
+            {toggle ? (
+              <Login setToggle={setToggle} />
+            ) : (
+              <SingUp setToggle={setToggle} />
+            )}
+          </div>
         </div>
       </div>
-    </div>
     </>
   );
 };

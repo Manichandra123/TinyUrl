@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>URL Shortener</title>
+	<link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+	<main class="container">
+		<header class="header">
+			<h1>Tiny — URL Shortener</h1>
+			<p class="sub">Paste a long URL and get a short, shareable link.</p>
+		</header>
+
+		<section class="card">
+			<form id="shortenForm" class="form" autocomplete="off">
+				<label for="longUrl" class="sr-only">Long URL</label>
+				<input id="longUrl" name="longUrl" type="url" placeholder="https://example.com/very/long/url" required />
+				<button type="submit" id="shortenBtn">Shorten</button>
+			</form>
+
+			<div id="result" class="result" aria-live="polite"></div>
+		</section>
+
+		<section class="card">
+			<h2>Recently Shortened</h2>
+			<ul id="linksList" class="links-list">
+				<!-- populated by JS -->
+			</ul>
+			<div id="empty" class="muted">No links yet.</div>
+		</section>
+
+		<footer class="footer">
+			<small>Built with ❤️ — unchanged backend logic</small>
+		</footer>
+	</main>
+
+	<script src="./js/main.js" defer></script>
+</body>
+</html>

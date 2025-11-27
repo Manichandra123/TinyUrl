@@ -4,8 +4,7 @@ const bcrypt = require('bcrypt');
 const saltRounds = 10;
 const { userModel, urlModel } = require('../model/mongooseSchema');
 const passport = require('passport');
-const JwtStrategy = require('passport-jwt').Strategy;
-const ExtractJwt = require('passport-jwt').ExtractJwt;
+const { Strategy: JwtStrategy, ExtractJwt } = require('passport-jwt');
 const QRCode = require('qrcode');
 const shortid = require('shortid');
 

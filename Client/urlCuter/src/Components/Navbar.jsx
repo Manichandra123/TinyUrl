@@ -29,7 +29,7 @@ const Navbar = () => {
             {location.pathname === '/Control' ? (
               <button onClick={logout}>Logout</button>
             ) : (
-              <Link to='/Register'>Register</Link>
+              <Link to='/Registerpage'>Register</Link>
             )}
           </div>
         </div>
